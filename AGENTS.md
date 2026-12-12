@@ -43,3 +43,9 @@ Wenn ein Betrieb in Gmail Interesse signalisiert oder einer Muster-/Testseite zu
 1. Zeige mir die Antwort des Betriebs im Bericht unter „Neue Antworten“ und frage mich im Chat, ob ich eine Infoseite anlegen lassen möchte.
 2. Erst nach meiner ausdrücklichen Freigabe im Chat: Führe im Terminal folgenden Befehl aus, um ein GitHub-Issue für Copilot zu erstellen:
    `gh issue create --repo jovi187/tulln-qr-infoseiten --title "Neue Infoseite erstellen: [Betriebsname]" --body "Kopiere website/vorlage/index.html nach website/[betriebsname-klein]/index.html, trage alle Daten des Betriebs (Name, Adresse, Öffnungszeiten, Angebote, Kontakt) sauber ein und generiere mit qr_generator.py den passenden QR-Code für die Live-URL." --assignee "@copilot"`
+   ## Übergabe an GitHub Copilot bei Zusage eines Betriebs
+Wenn ein Betrieb in Gmail Interesse signalisiert oder einer Muster-/Testseite zustimmt:
+1. Zeige mir die Antwort des Betriebs im Bericht unter „Neue Antworten“ und frage mich im Chat, ob ich eine Infoseite anlegen lassen möchte.
+2. Erst nach meiner ausdrücklichen Freigabe im Chat („Ja“): Führe im Terminal folgenden Befehl aus, um ein GitHub-Issue für Copilot zu erstellen:
+   `gh issue create --repo jovi187/tulln-qr-infoseiten --title "Neue Infoseite erstellen: [Betriebsname]" --body "Kopiere website/vorlage/index.html nach website/[betriebsname-klein]/index.html, trage alle Daten des Betriebs (Name, Adresse, Öffnungszeiten, Angebote, Kontakt) sauber ein und generiere mit qr_generator.py den passenden QR-Code für die Live-URL https://tulln-qr-infoseiten.vercel.app/[betriebsname-klein]." --assignee "@copilot"`
+3. Lege gleichzeitig in Gmail einen fertigen Antwort-Entwurf an den Betrieb an (nicht absenden!), der den Live-Link `https://tulln-qr-infoseiten.vercel.app/[betriebsname-klein]` enthält und mich im Entwurf daran erinnert, die fertige QR-Code-Datei aus dem Ordner `qr-codes/` anzuhängen.
