@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c32">
+  <meta name="description" content="Alle wichtigen Informationen zum Heurigen Musterhof in Tulln: Speisekarte, Öffnungszeiten und Anfahrt.">
+  <title>Heuriger Musterhof Tulln</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #183c32;
+      --green-light: #e7efe8;
+      --cream: #f7f4eb;
+      --paper: #fffdf8;
+      --ink: #26332d;
+      --muted: #65736b;
+      --gold: #c99d50;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .page { width: min(100% - 32px, 720px); margin: 0 auto; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 48px 24px 36px;
+      background: var(--green);
+      color: white;
+      text-align: center;
+      border-radius: 0 0 28px 28px;
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -42px;
+      bottom: -96px;
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgb(255 255 255 / 13%);
+      border-radius: 50%;
+      content: "";
+      box-shadow: 0 0 0 24px rgb(255 255 255 / 5%), 0 0 0 48px rgb(255 255 255 / 4%);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #e4c78e;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.15rem, 8vw, 3.5rem); line-height: 1.08; }
+    .subtitle { margin: 12px 0 20px; color: rgb(255 255 255 / 82%); }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 14px;
+      border: 1px solid rgb(255 255 255 / 23%);
+      border-radius: 999px;
+      background: rgb(255 255 255 / 10%);
+      font-size: .9rem;
+      font-weight: 650;
+    }
+
+    .status::before {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #9bd18c;
+      content: "";
+      box-shadow: 0 0 0 4px rgb(155 209 140 / 16%);
+    }
+
+    main { padding: 24px 0 36px; }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 0 0 24px;
+    }
+
+    .action {
+      display: flex;
+      min-height: 72px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 8px;
+      border: 1px solid #dfe4db;
+      border-radius: 14px;
+      background: var(--paper);
+      color: var(--green);
+      font-size: .88rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+
+    .action:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .action:focus-visible, .tab:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    button.action { width: 100%; cursor: pointer; font: inherit; }
+    #copy-status { min-height: 1.5em; margin: -17px 0 12px; color: var(--muted); font-size: .85rem; text-align: center; }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid #e8e4d9;
+      border-radius: 20px;
+      background: var(--paper);
+      box-shadow: 0 8px 28px rgb(35 50 42 / 5%);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 8px;
+      border-bottom: 1px solid #e8e4d9;
+      background: #fbfaf5;
+    }
+
+    .tab {
+      min-height: 54px;
+      padding: 8px 6px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font: 650 .82rem/1.3 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .tab[aria-selected="true"] { background: var(--green); color: white; }
+    .panel { padding: 24px; }
+    .panel[hidden] { display: none; }
+    h2 { margin: 0 0 12px; color: var(--green); font-family: Georgia, "Times New Roman", serif; font-size: 1.55rem; }
+    h3 { margin: 20px 0 5px; font-size: 1rem; }
+    p { margin: 0 0 12px; }
+    .muted { color: var(--muted); }
+    .offer { margin-top: 20px; padding: 16px; border-left: 3px solid var(--gold); border-radius: 0 12px 12px 0; background: #faf4e7; }
+    .offer strong { display: block; color: var(--green); }
+    .hours { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin: 14px 0 0; }
+    .hours dt { color: var(--muted); }
+    .hours dd { margin: 0; font-weight: 650; text-align: right; }
+    details { padding: 14px 0; border-bottom: 1px solid #ece8de; }
+    details:last-child { border-bottom: 0; }
+    summary { color: var(--green); cursor: pointer; font-weight: 700; }
+    details p { margin: 8px 0 0; }
+
+    footer { padding: 0 0 28px; color: var(--muted); font-size: .82rem; text-align: center; }
+    footer a { color: var(--green); }
+
+    @media (max-width: 420px) {
+      .hero { padding: 40px 18px 30px; }
+      .quick-actions { gap: 7px; }
+      .action { min-height: 68px; font-size: .78rem; }
+      .tab { font-size: .74rem; }
+      .panel { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Wein · Genuss · Gemütlichkeit</p>
+    <h1>Heuriger<br>Musterhof</h1>
+    <p class="subtitle">Ein Platz zum Ankommen in Tulln</p>
+    <span class="status">Heute ab 15:00 Uhr geöffnet</span>
+  </header>
+
+  <main class="page">
+    <nav class="quick-actions" aria-label="Direktaktionen">
+      <a class="action" href="tel:+432272000000">☎ Anrufen</a>
+      <a class="action" href="https://www.google.com/maps/search/?api=1&amp;query=Heuriger+Musterhof+Tulln" target="_blank" rel="noopener noreferrer">↗ Google Maps</a>
+      <button class="action" id="copy-wifi" type="button">⌁ WLAN-Code kopieren</button>
+    </nav>
+    <p id="copy-status" role="status" aria-live="polite"></p>
+
+    <section class="card" aria-label="Informationen zum Heurigen">
+      <div class="tabs" role="tablist" aria-label="Informationen">
+        <button class="tab" id="tab-menu" type="button" role="tab" aria-selected="true" aria-controls="panel-menu">Speisekarte &amp; Tagesangebot</button>
+        <button class="tab" id="tab-hours" type="button" role="tab" aria-selected="false" aria-controls="panel-hours" tabindex="-1">Öffnungszeiten</button>
+        <button class="tab" id="tab-faq" type="button" role="tab" aria-selected="false" aria-controls="panel-faq" tabindex="-1">Häufige Fragen</button>
+      </div>
+
+      <div class="panel" id="panel-menu" role="tabpanel" aria-labelledby="tab-menu">
+        <h2>Aus Küche &amp; Keller</h2>
+        <p class="muted">Hausgemacht, saisonal und mit viel Liebe serviert.</p>
+        <h3>Klassiker vom Heurigenbuffet</h3>
+        <p>Aufstrich-Variation · Brettljause · Roastbeef mit Kren</p>
+        <div class="offer">
+          <strong>Heute empfohlen</strong>
+          Marillenknödel mit Butterbröseln
+        </div>
+        <p class="muted" style="margin-top:16px">Unsere Karte wechselt je nach Saison und Verfügbarkeit.</p>
+      </div>
+
+      <div class="panel" id="panel-hours" role="tabpanel" aria-labelledby="tab-hours" hidden>
+        <h2>Wann wir für euch da sind</h2>
+        <p class="muted">Änderungen an Feiertagen geben wir hier bekannt.</p>
+        <dl class="hours">
+          <dt>Montag – Donnerstag</dt><dd>geschlossen</dd>
+          <dt>Freitag</dt><dd>ab 15:00 Uhr</dd>
+          <dt>Samstag &amp; Sonntag</dt><dd>ab 12:00 Uhr</dd>
+        </dl>
+      </div>
+
+      <div class="panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
+        <h2>Gut zu wissen</h2>
+        <details>
+          <summary>Kann ich einen Tisch reservieren?</summary>
+          <p>Gerne telefonisch unter <a href="tel:+432272000000">+43 2272 000000</a>.</p>
+        </details>
+        <details>
+          <summary>Gibt es vegetarische Speisen?</summary>
+          <p>Ja, wir haben vegetarische Optionen am Buffet und wechseln unser Angebot saisonal.</p>
+        </details>
+        <details>
+          <summary>Ist der Heuriger barrierefrei?</summary>
+          <p>Bitte ruf uns vor deinem Besuch an, damit wir dich zu den aktuellen Möglichkeiten beraten können.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page">
+    <p><strong>Heuriger Musterhof Tulln</strong><br>Musterstraße 1, 3430 Tulln an der Donau</p>
+    <p><a href="#impressum">Impressum</a> · Datenschutzhinweise</p>
+    <p id="impressum">Impressum-Platzhalter: Firmenname, Anschrift, Kontakt und gesetzliche Angaben ergänzen.</p>
+  </footer>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+
+    function selectTab(selectedTab) {
+      tabs.forEach((tab) => {
+        const isSelected = tab === selectedTab;
+        tab.setAttribute('aria-selected', String(isSelected));
+        tab.tabIndex = isSelected ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = !isSelected;
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        const direction = event.key === 'ArrowRight' ? 1 : -1;
+        const nextTab = tabs[(index + direction + tabs.length) % tabs.length];
+        selectTab(nextTab);
+        nextTab.focus();
+      });
+    });
+
+    document.getElementById('copy-wifi').addEventListener('click', async () => {
+      const status = document.getElementById('copy-status');
+      try {
+        await navigator.clipboard.writeText('MusterWLAN2026');
+        status.textContent = 'WLAN-Code wurde kopiert.';
+      } catch (error) {
+        status.textContent = 'Kopieren nicht möglich. WLAN-Code: MusterWLAN2026';
+      }
+    });
+  </script>
+</body>
+</html>

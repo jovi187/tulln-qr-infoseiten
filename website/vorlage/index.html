@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c32">
+  <meta name="description" content="Informationen zu [BETRIEBSNAME] in [ORT].">
+  <title>[BETRIEBSNAME] · [ORT]</title>
+  <style>
+    :root { --green: #183c32; --cream: #f7f4eb; --paper: #fffdf8; --ink: #26332d; --muted: #65736b; --gold: #c99d50; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .page { width: min(100% - 32px, 720px); margin: 0 auto; }
+    header { padding: 44px 20px 34px; border-radius: 0 0 26px 26px; background: var(--green); color: white; text-align: center; }
+    .eyebrow { margin: 0 0 8px; color: #e4c78e; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 0; font: 700 clamp(2rem, 8vw, 3.3rem)/1.1 Georgia, "Times New Roman", serif; }
+    header p { margin: 12px 0 18px; }
+    .status { display: inline-block; padding: 7px 13px; border: 1px solid rgb(255 255 255 / 25%); border-radius: 999px; background: rgb(255 255 255 / 10%); font-weight: 650; }
+    main { padding: 22px 0 34px; }
+    .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 20px; }
+    .action { min-height: 68px; padding: 12px 8px; border: 1px solid #dfe4db; border-radius: 13px; background: var(--paper); color: var(--green); cursor: pointer; font: 700 .85rem system-ui, sans-serif; text-align: center; text-decoration: none; }
+    .card { overflow: hidden; border: 1px solid #e8e4d9; border-radius: 18px; background: var(--paper); }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 8px; border-bottom: 1px solid #e8e4d9; }
+    .tab { min-height: 52px; padding: 8px 5px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; font: 650 .8rem/1.3 system-ui, sans-serif; }
+    .tab[aria-selected="true"] { background: var(--green); color: white; }
+    .panel { padding: 22px; }
+    .panel[hidden] { display: none; }
+    h2 { margin: 0 0 10px; color: var(--green); font: 700 1.5rem Georgia, "Times New Roman", serif; }
+    h3 { margin: 18px 0 5px; font-size: 1rem; }
+    .muted { color: var(--muted); }
+    .offer { margin-top: 18px; padding: 14px; border-left: 3px solid var(--gold); background: #faf4e7; }
+    .hours { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; }
+    .hours dt { color: var(--muted); }
+    .hours dd { margin: 0; font-weight: 650; text-align: right; }
+    details { padding: 13px 0; border-bottom: 1px solid #ece8de; }
+    summary { color: var(--green); cursor: pointer; font-weight: 700; }
+    footer { padding: 0 0 26px; color: var(--muted); font-size: .82rem; text-align: center; }
+    footer a { color: var(--green); }
+    #copy-status { min-height: 1.5em; margin: -12px 0 12px; color: var(--muted); font-size: .85rem; text-align: center; }
+    @media (max-width: 420px) { .actions { gap: 6px; } .action, .tab { font-size: .75rem; } .panel { padding: 18px; } }
+  </style>
+</head>
+<body>
+  <!-- Ersetze alle Angaben in eckigen Klammern und passe Inhalte/Links an den Betrieb an. -->
+  <header>
+    <p class="eyebrow">[KURZER CLAIM]</p>
+    <h1>[BETRIEBSNAME]</h1>
+    <p>[KURZE BESCHREIBUNG] · [ORT]</p>
+    <span class="status">[STATUS, z. B. Heute ab 15:00 Uhr geöffnet]</span>
+  </header>
+
+  <main class="page">
+    <nav class="actions" aria-label="Direktaktionen">
+      <a class="action" href="tel:[TELEFONNUMMER]">☎ Anrufen</a>
+      <a class="action" href="[GOOGLE-MAPS-LINK]" target="_blank" rel="noopener noreferrer">↗ Google Maps</a>
+      <button class="action" id="copy-wifi" type="button">⌁ WLAN-Code kopieren</button>
+    </nav>
+    <p id="copy-status" role="status" aria-live="polite"></p>
+
+    <section class="card" aria-label="Informationen zum Betrieb">
+      <div class="tabs" role="tablist" aria-label="Informationen">
+        <button class="tab" id="tab-menu" type="button" role="tab" aria-selected="true" aria-controls="panel-menu">Speisekarte &amp; Tagesangebot</button>
+        <button class="tab" id="tab-hours" type="button" role="tab" aria-selected="false" aria-controls="panel-hours" tabindex="-1">Öffnungszeiten</button>
+        <button class="tab" id="tab-faq" type="button" role="tab" aria-selected="false" aria-controls="panel-faq" tabindex="-1">Häufige Fragen</button>
+      </div>
+      <div class="panel" id="panel-menu" role="tabpanel" aria-labelledby="tab-menu">
+        <h2>[ÜBERSCHRIFT SPEISEKARTE]</h2>
+        <p class="muted">[KURZE BESCHREIBUNG DES ANGEBOTS]</p>
+        <h3>[KATEGORIE ODER KLASSIKER]</h3>
+        <p>[GERICHTE / PRODUKTE / ANGEBOTE]</p>
+        <div class="offer"><strong>[TAGESANGEBOT]</strong>[BESCHREIBUNG ODER PREIS]</div>
+      </div>
+      <div class="panel" id="panel-hours" role="tabpanel" aria-labelledby="tab-hours" hidden>
+        <h2>Öffnungszeiten</h2>
+        <p class="muted">[HINWEIS ZU FEIERTAGEN ODER SAISON]</p>
+        <dl class="hours">
+          <dt>Montag</dt><dd>[ZEIT / GESCHLOSSEN]</dd>
+          <dt>Dienstag – Freitag</dt><dd>[ZEIT]</dd>
+          <dt>Samstag &amp; Sonntag</dt><dd>[ZEIT]</dd>
+        </dl>
+      </div>
+      <div class="panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
+        <h2>Häufige Fragen</h2>
+        <details><summary>[FRAGE 1]</summary><p>[ANTWORT 1]</p></details>
+        <details><summary>[FRAGE 2]</summary><p>[ANTWORT 2]</p></details>
+        <details><summary>[FRAGE 3]</summary><p>[ANTWORT 3]</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page">
+    <p><strong>[BETRIEBSNAME]</strong><br>[STRASSE UND HAUSNUMMER], [PLZ ORT]</p>
+    <p><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutzhinweise</a></p>
+    <p id="impressum">Impressum-Platzhalter: Firmenname, Anschrift, Kontakt und gesetzliche Angaben ergänzen.</p>
+    <p id="datenschutz">Datenschutzhinweise ergänzen.</p>
+  </footer>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    function selectTab(selectedTab) {
+      tabs.forEach((tab) => {
+        const isSelected = tab === selectedTab;
+        tab.setAttribute('aria-selected', String(isSelected));
+        tab.tabIndex = isSelected ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = !isSelected;
+      });
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        const direction = event.key === 'ArrowRight' ? 1 : -1;
+        const nextTab = tabs[(index + direction + tabs.length) % tabs.length];
+        selectTab(nextTab);
+        nextTab.focus();
+      });
+    });
+    document.getElementById('copy-wifi').addEventListener('click', async () => {
+      const status = document.getElementById('copy-status');
+      try {
+        await navigator.clipboard.writeText('[WLAN-CODE]');
+        status.textContent = 'WLAN-Code wurde kopiert.';
+      } catch (error) {
+        status.textContent = 'Kopieren nicht möglich. WLAN-Code: [WLAN-CODE]';
+      }
+    });
+  </script>
+</body>
+</html>
