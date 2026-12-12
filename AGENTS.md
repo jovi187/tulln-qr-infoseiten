@@ -49,3 +49,9 @@ Wenn ein Betrieb in Gmail Interesse signalisiert oder einer Muster-/Testseite zu
 2. Erst nach meiner ausdrücklichen Freigabe im Chat („Ja“): Führe im Terminal folgenden Befehl aus, um ein GitHub-Issue für Copilot zu erstellen:
    `gh issue create --repo jovi187/tulln-qr-infoseiten --title "Neue Infoseite erstellen: [Betriebsname]" --body "Kopiere website/vorlage/index.html nach website/[betriebsname-klein]/index.html, trage alle Daten des Betriebs (Name, Adresse, Öffnungszeiten, Angebote, Kontakt) sauber ein und generiere mit qr_generator.py den passenden QR-Code für die Live-URL https://tulln-qr-infoseiten.vercel.app/[betriebsname-klein]." --assignee "@copilot"`
 3. Lege gleichzeitig in Gmail einen fertigen Antwort-Entwurf an den Betrieb an (nicht absenden!), der den Live-Link `https://tulln-qr-infoseiten.vercel.app/[betriebsname-klein]` enthält und mich im Entwurf daran erinnert, die fertige QR-Code-Datei aus dem Ordner `qr-codes/` anzuhängen.
+## Tageslimit für neue E-Mail-Entwürfe
+- Erstelle neue E-Mail-Entwürfe schrittweise, um mein Gmail-Konto zu schützen:
+  - Woche 1 (erste 7 Tage): maximal 4 neue Entwürfe pro Tag.
+  - Woche 2 (Tag 8 bis 14): maximal 8 neue Entwürfe pro Tag.
+  - Ab Woche 3 (ab Tag 15): maximal 12 neue Entwürfe pro Tag.
+- Prüfe vor jedem Entwurf `daten/kontakte.md` sowie Gmail (Entwürfe und Gesendet), damit kein Betrieb doppelt angeschrieben wird.
