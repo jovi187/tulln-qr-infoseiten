@@ -58,6 +58,13 @@ Sende, beantworte, lösche oder ändere niemals eine E-Mail ohne meine ausdrück
 
 Wenn du nichts Neues findest, sage klar: „Keine neuen Antworten oder passenden Betriebe gefunden.“ Nenne, wann und wo du gesucht hast.
 
+## Automatische Follow-up-Regel (10-Tage-Check)
+- **Selbstständige Prüfung bei jedem Start:** Prüfe vor jeder neuen Outreach-Runde automatisch das Datum in `daten/kontakte.md` sowie den Posteingang von `jovanovic.webinfo@gmail.com`.
+- **10-Tage-Frist:** Wenn ein Betrieb mit Status `Angeschrieben` vor **10 oder mehr Tagen** kontaktiert wurde und bisher **keine Antwort** (Auto-Antworten zählen nicht als Rückmeldung) eingegangen ist, bereite automatisch einen kurzen, freundlichen Follow-up-Entwurf in Gmail vor.
+- **Zusätzlich zu neuen Erst-Mails:** Schlage fällige Follow-ups zusätzlich zu den neuen Erstkontakten vor, ohne das oben definierte tägliche Gesamtlimit für E-Mails zu überschreiten.
+- **Maximal 1 Follow-up:** Wurde bereits 1 Follow-up versendet, keinen weiteren Kontakt mehr aufnehmen und den Status in `daten/kontakte.md` auf `Abgeschlossen (keine Antwort)` setzen.
+- **Sonderfälle & Freigabe:** Betriebe mit Status `Im Papierkorb (klären)`, `Persönlich bekannt (Ausschluss)` sowie alle Kontakte mit dem Namen **Baumgartner** komplett überspringen. Auch Follow-ups niemals ohne meine ausdrückliche Freigabe versenden.
+
 ## Übergabe an GitHub Copilot bei Zusage eines Betriebs
 Wenn ein Betrieb in Gmail Interesse signalisiert oder einer Muster-/Testseite zustimmt:
 1. Zeige mir die Antwort des Betriebs im Bericht unter „Neue Antworten“ und frage mich im Chat, ob ich eine Infoseite anlegen lassen möchte.
