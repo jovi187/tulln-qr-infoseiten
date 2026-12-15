@@ -1,19 +1,35 @@
 # tulln-qr-infoseiten
 
-Mobilfreundliche QR-Code-Infoseiten für lokale Betriebe.
+Automatisierte Erstellung und Auslieferung mobilfreundlicher QR-Code-Infoseiten (Speisekarten, Öffnungszeiten, Hofladen-Infos) für lokale Betriebe in Österreich.
+
+Live-Demo (Beispielseite): https://tulln-qr-infoseiten.vercel.app
+
+## Architektur & Workflow
+
+Das Projekt verbindet statische Web-Templates mit einer agentenbasierten Automatisierungs-Pipeline:
+
+1. Outreach & Log-Verwaltung: Strukturierte Kontaktverwaltung (daten/kontakte.md) und E-Mail-Entwürfe mit strikten Freigabe-Gates ("Human-in-the-Loop") und automatischem 10-Tage-Follow-up-Check gesteuert über AGENTS.md.
+2. Automatisierte Seitenerstellung: Bei Interesse wird über die GitHub CLI ein Issue an @copilot erzeugt, das auf Basis von website/vorlage/ eine individuelle Seite mit den Betriebsdaten generiert.
+3. QR-Code-Generierung & Deployment: qr_generator.py erzeugt druckfertige PNG- und SVG-QR-Codes; neue Seiten werden automatisch über Vercel ausgeliefert.
 
 ## Projektstruktur
 
-- `website/` enthält die Beispielseite für den Heuriger Musterhof Tulln.
-- `website/vorlage/` enthält eine kopierbare Vorlage für weitere Betriebe.
-- `assistent/` ist für Antigravity-Dateien vorgesehen.
-- `qr_generator.py` erstellt QR-Codes als PNG und SVG.
+- AGENTS.md – Regelwerk, Sicherheits-Constraints und Workflow-Anweisungen für KI-Agenten.
+- website/ – Beispielseite (Heuriger Musterhof Tulln) sowie generierte Kundenprojekte.
+- website/vorlage/ – Kopierbare Vorlage für weitere Betriebe.
+- assistent/ – Konfigurations- und Arbeitsdateien für Antigravity.
+- qr_generator.py – Python-Skript zur Erstellung von QR-Codes als PNG und SVG.
+- daten/ & berichte/ – Kontakt-Logs und automatisierte Tagesberichte.
 
 ## QR-Code erstellen
 
-```powershell
-python -m pip install -r requirements.txt
-python qr_generator.py
-```
+    python -m pip install -r requirements.txt
+    python qr_generator.py
 
-Gib eine vollständige `http://`- oder `https://`-URL ein. Die Dateien werden im Ordner `qr-codes/` abgelegt; der Dateiname basiert auf dem Hostnamen.
+Gib eine vollständige http://- oder https://-URL ein. Die Dateien werden im Ordner qr-codes/ abgelegt; der Dateiname basiert auf dem Hostnamen.
+
+## Tech-Stack
+
+- Frontend & Hosting: HTML5, CSS3, Vercel
+- Scripting: Python (qrcode)
+- AI & Automation: AGENTS.md, GitHub Copilot Issues, GitHub CLI, Gmail-Integration
