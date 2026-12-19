@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF8F5">
+  <meta name="description" content="Speisekarte, Öffnungszeiten und Kontakt von [BETRIEBSNAME] in [ORT].">
+  <title>[BETRIEBSNAME] · [ORT]</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --accent: #5C1D24;
+      --paper: #FAF8F5;
+      --ink: #1F2937;
+      --muted: #6b625d;
+      --rule: #ded5cc;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 "Inter", sans-serif; }
+    h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 330px;
+      display: grid;
+      place-items: center;
+      padding: 48px 20px;
+      background-color: var(--accent);
+      background-image: linear-gradient(110deg, rgb(31 20 20 / 78%), rgb(92 29 36 / 55%)), var(--hero-image, none);
+      background-position: center;
+      background-size: cover;
+      color: white;
+      text-align: center;
+    }
+    .hero::after { position: absolute; z-index: -1; inset: 18px; border: 1px solid rgb(255 255 255 / 35%); content: ""; }
+    .hero-content { max-width: 700px; }
+    .eyebrow { margin: 0 0 10px; color: #f0d7c7; font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    .hero h1 { margin: 0; font-size: clamp(2.4rem, 11vw, 4.5rem); line-height: 1.08; overflow-wrap: anywhere; }
+    .hero p:last-child { margin: 14px 0 0; color: rgb(255 255 255 / 88%); }
+    .page { width: min(100% - 32px, 760px); margin-inline: auto; }
+    .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 24px 0 30px; }
+    .action {
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      background: var(--accent);
+      color: white;
+      font-size: .9rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+    .action:nth-child(even) { background: transparent; color: var(--accent); }
+    .action:focus-visible, summary:focus-visible { outline: 3px solid #bd8f59; outline-offset: 3px; }
+    .section { margin: 0 0 26px; padding: 24px 0; border-top: 1px solid var(--rule); }
+    .section h2 { margin: 0 0 8px; color: var(--accent); font-size: clamp(1.65rem, 7vw, 2rem); line-height: 1.2; }
+    .intro, .note { color: var(--muted); }
+    .menu-list { margin: 18px 0 0; padding: 0; list-style: none; }
+    .menu-list li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px dotted #b9aaa0; }
+    .price { flex: 0 0 auto; color: var(--accent); font-weight: 700; text-align: right; white-space: nowrap; }
+    .hours { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; margin: 18px 0 0; }
+    .hours dt { color: var(--muted); }
+    .hours dd { margin: 0; font-weight: 600; text-align: right; }
+    details { padding: 15px 0; border-bottom: 1px solid var(--rule); }
+    summary { color: var(--accent); cursor: pointer; font-weight: 700; }
+    details p { margin: 8px 0 0; }
+    footer { padding: 22px 0 30px; border-top: 1px solid var(--rule); color: var(--muted); font-size: .88rem; }
+    footer a { color: var(--accent); }
+    @media (min-width: 540px) { .actions { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 380px) { .page { width: min(100% - 24px, 760px); } .hero { min-height: 300px; padding-inline: 16px; } .action { padding-inline: 7px; font-size: .82rem; } .menu-list li { gap: 8px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <!-- Betriebsdaten, Bild und Preise vor dem Einsatz durch geprüfte Angaben ersetzen. Für ein Titelbild am section-Element --hero-image: url('bild.jpg') setzen. -->
+  <header class="hero" style="--hero-image: none">
+    <div class="hero-content">
+      <p class="eyebrow">Wein · Küche · Gemütlichkeit</p>
+      <h1>[BETRIEBSNAME]</h1>
+      <p>[Kurzbeschreibung des Betriebs] · [ORT]</p>
+    </div>
+  </header>
+
+  <main class="page">
+    <nav class="actions" aria-label="Direktaktionen">
+      <a class="action" href="#angebot">Speisekarte</a>
+      <a class="action" href="#zeiten">Öffnungszeiten</a>
+      <a class="action" href="tel:[TELEFONNUMMER]">Anrufen</a>
+      <a class="action" href="https://www.google.com/maps/search/?api=1&amp;query=[BETRIEBSNAME]+[ORT]" target="_blank" rel="noopener noreferrer">Route</a>
+    </nav>
+
+    <section class="section" id="angebot" aria-labelledby="angebot-titel">
+      <p class="eyebrow" style="color:var(--accent)">Aus Küche und Keller</p>
+      <h2 id="angebot-titel">Heurigen-Schmankerl</h2>
+      <p class="intro">Hausgemachte Klassiker und saisonale Empfehlungen aus der Region.</p>
+      <ul class="menu-list">
+        <li><span>Brettljause mit Aufstrichen und Gebäck</span><span class="price">€ 14,50</span></li>
+        <li><span>Schafkäse mit Kernöl und Bauernbrot</span><span class="price">€ 10,80</span></li>
+        <li><span>Marillenknödel mit Butterbröseln</span><span class="price">€ 8,50</span></li>
+      </ul>
+      <p class="note">Beispielangebot – Speisen und Preise an den Betrieb anpassen.</p>
+    </section>
+
+    <section class="section" id="zeiten" aria-labelledby="zeiten-titel">
+      <h2 id="zeiten-titel">Ausg’steckt is</h2>
+      <p class="intro">Saisonale Aussteckzeiten und Feiertagsänderungen hier ergänzen.</p>
+      <dl class="hours">
+        <dt>Montag – Donnerstag</dt><dd>Ruhetag</dd>
+        <dt>Freitag</dt><dd>15:00–23:00 Uhr</dd>
+        <dt>Samstag &amp; Sonntag</dt><dd>12:00–23:00 Uhr</dd>
+      </dl>
+    </section>
+
+    <section class="section" aria-labelledby="fragen-titel">
+      <h2 id="fragen-titel">Häufige Fragen</h2>
+      <details><summary>Kann ich einen Tisch reservieren?</summary><p>Reservierungen bitte telefonisch anfragen: <a href="tel:[TELEFONNUMMER]">[TELEFONNUMMER]</a>.</p></details>
+      <details><summary>Gibt es vegetarische Speisen?</summary><p>Ja, vegetarische Schmankerl je nach Saison und Tagesangebot.</p></details>
+      <details><summary>Ist eine Kartenzahlung möglich?</summary><p>Bitte die aktuellen Zahlungsmöglichkeiten direkt beim Betrieb erfragen.</p></details>
+    </section>
+  </main>
+
+  <footer class="page">
+    <p><strong>[BETRIEBSNAME]</strong><br>[Straße und Hausnummer], [PLZ] [ORT]<br><a href="tel:[TELEFONNUMMER]">[TELEFONNUMMER]</a></p>
+    <p><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></p>
+    <p id="impressum">Impressum: Platzhalter – Angaben des Betriebs ergänzen.</p>
+    <p id="datenschutz">Datenschutz: Platzhalter – Datenschutzhinweise ergänzen.</p>
+  </footer>
+</body>
+</html>

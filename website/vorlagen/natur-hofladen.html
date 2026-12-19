@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7F3EB">
+  <meta name="description" content="Produkte, Abholzeiten und Kontakt von [BETRIEBSNAME] in [ORT].">
+  <title>[BETRIEBSNAME] · [ORT]</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --accent: #4A5D4E;
+      --sand: #F7F3EB;
+      --wood: #3E2723;
+      --muted: #756b5e;
+      --line: #e5ddd0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--sand); color: var(--wood); font: 17px/1.6 "Source Sans 3", sans-serif; }
+    h1, h2, h3 { font-family: "Lora", Georgia, serif; }
+    .hero {
+      min-height: 340px;
+      display: grid;
+      place-items: center;
+      padding: 38px 20px;
+      background-color: var(--accent);
+      background-image: linear-gradient(135deg, rgb(38 54 42 / 82%), rgb(74 93 78 / 50%)), var(--hero-image, none);
+      background-position: center;
+      background-size: cover;
+      color: white;
+      text-align: center;
+    }
+    .hero-content { max-width: 720px; }
+    .eyebrow { margin: 0 0 8px; color: #dce8d9; font-size: .8rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .hero h1 { margin: 0; font-size: clamp(2.35rem, 10vw, 4.2rem); line-height: 1.1; overflow-wrap: anywhere; }
+    .hero p:last-child { margin: 12px 0 0; color: rgb(255 255 255 / 88%); }
+    .page { width: min(100% - 32px, 780px); margin-inline: auto; }
+    .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 22px 0; }
+    .action { min-height: 60px; display: flex; align-items: center; justify-content: center; padding: 10px 12px; border: 1px solid var(--accent); border-radius: 16px; background: var(--accent); color: white; font-size: .9rem; font-weight: 700; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
+    .action:nth-child(even) { background: transparent; color: var(--accent); }
+    .action:focus-visible, summary:focus-visible { outline: 3px solid #bb8b52; outline-offset: 3px; }
+    .section { margin: 16px 0; padding: 22px; border: 1px solid var(--line); border-radius: 24px; background: #fffdf9; }
+    .section h2 { margin: 0 0 8px; color: var(--accent); font-size: clamp(1.6rem, 7vw, 2rem); line-height: 1.2; overflow-wrap: anywhere; }
+    .muted { color: var(--muted); }
+    .product-list { display: grid; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+    .product { display: flex; justify-content: space-between; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: #faf7f0; }
+    .product-name { font-weight: 700; }
+    .product-note { display: block; color: var(--muted); font-size: .92rem; }
+    .price { flex: 0 0 auto; align-self: center; color: var(--accent); font-weight: 700; text-align: right; white-space: nowrap; }
+    .pickup { margin-top: 18px; padding: 15px; border-radius: 16px; background: #eaf0e8; }
+    .pickup strong { display: block; color: var(--accent); }
+    .hours { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; margin: 16px 0 0; }
+    .hours dt { color: var(--muted); }
+    .hours dd { margin: 0; font-weight: 700; text-align: right; }
+    details { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    details:last-child { border: 0; }
+    summary { color: var(--accent); cursor: pointer; font-weight: 700; }
+    details p { margin: 8px 0 0; }
+    footer { padding: 22px 0 30px; color: var(--muted); font-size: .9rem; }
+    footer a { color: var(--accent); }
+    @media (min-width: 560px) { .actions { grid-template-columns: repeat(4, minmax(0, 1fr)); } .section { padding: 28px; } }
+    @media (max-width: 380px) { .page { width: min(100% - 24px, 780px); } .hero { min-height: 300px; padding-inline: 16px; } .action { padding-inline: 7px; font-size: .82rem; } .section { padding: 18px; border-radius: 20px; } .product { gap: 8px; padding: 12px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <!-- Betriebsdaten, Bild und Preise vor dem Einsatz durch geprüfte Angaben ersetzen. Für ein Titelbild am header-Element --hero-image: url('bild.jpg') setzen. -->
+  <header class="hero" style="--hero-image: none">
+    <div class="hero-content">
+      <p class="eyebrow">Vom Feld · vom Hof · für daheim</p>
+      <h1>[BETRIEBSNAME]</h1>
+      <p>[Natürlich gut aus der Region] · [ORT]</p>
+    </div>
+  </header>
+
+  <main class="page">
+    <nav class="actions" aria-label="Direktaktionen">
+      <a class="action" href="#angebot">Produkte</a>
+      <a class="action" href="#zeiten">Abholzeiten</a>
+      <a class="action" href="tel:[TELEFONNUMMER]">Anrufen</a>
+      <a class="action" href="https://www.google.com/maps/search/?api=1&amp;query=[BETRIEBSNAME]+[ORT]" target="_blank" rel="noopener noreferrer">Route</a>
+    </nav>
+
+    <section class="section" id="angebot" aria-labelledby="angebot-titel">
+      <p class="eyebrow" style="color:var(--accent)">Aus der Region</p>
+      <h2 id="angebot-titel">Frisch vom Hof</h2>
+      <p class="muted">Saisonales aus eigener Erzeugung und von regionalen Partnerbetrieben.</p>
+      <ul class="product-list">
+        <li class="product"><span><span class="product-name">Erdäpfel, festkochend</span><span class="product-note">aus eigenem Anbau · 1 kg</span></span><span class="price">€ 2,40</span></li>
+        <li class="product"><span><span class="product-name">Bauernbrot</span><span class="product-note">Sauerteig · ca. 700 g</span></span><span class="price">€ 5,20</span></li>
+        <li class="product"><span><span class="product-name">Freilandeier</span><span class="product-note">aus der Nachbarschaft · 6 Stück</span></span><span class="price">€ 3,60</span></li>
+      </ul>
+      <div class="pickup"><strong>Vorbestellen &amp; abholen</strong>Bestellungen für Brot bitte bis Donnerstag, 12:00 Uhr telefonisch bekannt geben.</div>
+      <p class="muted">Beispielangebot – Verfügbarkeit und Preise an den Betrieb anpassen.</p>
+    </section>
+
+    <section class="section" id="zeiten" aria-labelledby="zeiten-titel">
+      <p class="eyebrow" style="color:var(--accent)">Ab Hof einkaufen</p>
+      <h2 id="zeiten-titel">Abhol- und Verkaufszeiten</h2>
+      <p class="muted">Saisonale Änderungen oder Abholtermine hier bekannt geben.</p>
+      <dl class="hours">
+        <dt>Mittwoch</dt><dd>15:00–18:00 Uhr</dd>
+        <dt>Freitag</dt><dd>14:00–18:00 Uhr</dd>
+        <dt>Samstag</dt><dd>08:00–12:00 Uhr</dd>
+        <dt>Sonntag – Dienstag</dt><dd>geschlossen</dd>
+      </dl>
+    </section>
+
+    <section class="section" aria-labelledby="fragen-titel">
+      <p class="eyebrow" style="color:var(--accent)">Häufige Fragen</p>
+      <h2 id="fragen-titel">Häufige Fragen</h2>
+      <details><summary>Kann ich Produkte vorbestellen?</summary><p>Ja, telefonisch unter <a href="tel:[TELEFONNUMMER]">[TELEFONNUMMER]</a>. Bitte Vorbestellfristen beachten.</p></details>
+      <details><summary>Welche Zahlungsmöglichkeiten gibt es?</summary><p>Bitte die aktuell möglichen Zahlungsarten beim Betrieb ergänzen.</p></details>
+      <details><summary>Sind alle Produkte immer verfügbar?</summary><p>Das Angebot richtet sich nach Saison und Ernte. Bei Fragen gerne vorab anrufen.</p></details>
+    </section>
+  </main>
+
+  <footer class="page">
+    <p><strong>[BETRIEBSNAME]</strong><br>[Straße und Hausnummer], [PLZ] [ORT]<br><a href="tel:[TELEFONNUMMER]">[TELEFONNUMMER]</a></p>
+    <p><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></p>
+    <p id="impressum">Impressum: Platzhalter – Angaben des Betriebs ergänzen.</p>
+    <p id="datenschutz">Datenschutz: Platzhalter – Datenschutzhinweise ergänzen.</p>
+  </footer>
+</body>
+</html>
