@@ -1,4 +1,8 @@
+![AI-assisted](https://img.shields.io/badge/%F0%9F%A4%96%20AI--assisted-KI--gest%C3%BCtzt-6e40c9?style=flat-square)
+
 # tulln-qr-infoseiten
+
+> **KI-Hinweis:** Dieses Projekt wurde mit KI-Unterstützung erstellt und weiterentwickelt (KI-Coding-Agenten, u. a. GitHub Copilot und Antigravity). Seiten, Skripte und Dokumentation sind KI-generiert und geprüft.
 
 Automatisierte Erstellung und Auslieferung mobilfreundlicher QR-Code-Infoseiten (Speisekarten, Öffnungszeiten, Hofladen-Infos) für lokale Betriebe in Österreich.
 
